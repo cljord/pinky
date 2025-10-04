@@ -1,2 +1,9 @@
+from lexer import tokenize, Lexer
+
 if __name__ == "__main__":
-  print("Welcome to the Pinky interpreter!")
+  with open("fibonacci.pinky", "r") as f:
+    source = f.read()
+  lexer = Lexer(source, 0, [])
+  tokens = tokenize(lexer)
+  print("TOKENS")
+  print(tokens)
